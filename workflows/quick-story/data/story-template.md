@@ -31,6 +31,7 @@ complexity: {{complexity}}
 - Placement: existing function or named small stages, and why? {{arch_placement}}
 - Policy: existing rule? Name its owner and location. {{arch_policy}}
 - Meaning: which empty values, order and failures must stay? {{arch_meaning}}
+- Canon: canon code doing the same job per touchpoint (`path:line`), or `없음`. {{arch_canon}}
 
 **Constraints:** {{arch_constraints}}
 

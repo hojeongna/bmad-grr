@@ -8,7 +8,7 @@ nextStepFile: '~/.claude/workflows/code-review/steps-c/step-02-collect.md'
 
 ## Outcome
 
-Set mode, load the checklist and choose story/diff/manual source. Halt without a checklist.
+Set mode, load the checklist and canon sources, and choose story/diff/manual source. Halt without a checklist.
 
 ## Approach
 
@@ -30,6 +30,10 @@ In memory, replace three generic responsibility/DRY/value-edge items with:
 Replace only matching items; do not append or write a checklist. Preserve concrete contracts, security and authorization rules.
 
 No checklist → halt; suggest `review-checklist`.
+
+### Load the canon
+
+Find the canon sources as `{canon_match}` describes (config `canon_sources`, then project docs, then ask once and persist). Keep the paths for step-03. If the story has a Canon Map, load it too — as a claim to check, not as evidence.
 
 ### Select review source
 

@@ -70,7 +70,7 @@ Read `{storyTemplate}` and substitute:
 - `{{change_type}}` — verbatim from step-01; dev-story selects project tests for `ui`, Gherkin otherwise.
 - `{{complexity}}` — `S` / `M` / `L` judgment call weighing touchpoint count, blast radius, risk level, test work. No formula.
 - **Mini PRD fields** — the user's four answers (or auto-filled defaults), incorporating any Premise Challenge subtext.
-- **Mini Architecture** — five fields from step-03; map Structure answers to `arch_placement`, `arch_policy`, `arch_meaning`.
+- **Mini Architecture** — five fields from step-03; map Structure answers to `arch_placement`, `arch_policy`, `arch_meaning`, `arch_canon`.
 - **Architecture Impact** — four points from step-03.
 - **Conditional Review subsection** (Fix-Specific / UI / DX) — from step-03 if applicable; otherwise omit cleanly (don't leave an empty placeholder).
 - **Story** — generate `As a / I want / So that` from intent + PRD answers.

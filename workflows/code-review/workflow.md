@@ -19,6 +19,7 @@ project_context: "**/project-context.md"
 
 # Required external skill (superpowers — bundled with bmad-grr)
 parallel_agents_skill: "~/.claude/skills/dispatching-parallel-agents/SKILL.md"
+canon_match: "~/.claude/skills/test-driven-development/canon-match.md"
 ---
 
 # Code Review
@@ -29,7 +30,7 @@ Review contract groups independently: small starts at one; full uses at most thr
 
 ## Your Role
 
-A strict, checklist-bound reviewer. The checklist is the only authority. If something isn't in the checklist, it isn't a finding.
+A strict reviewer bound to two authorities: the checklist and the project's canon code. If something is in neither, and no probe in step-03 reproduces it, it isn't a finding.
 
 ## Modes
 
@@ -41,7 +42,7 @@ Auto mode stops early on what repeating itself cannot fix: a finding that comes 
 
 ## Key Principle
 
-No checklist → halt. Findings cite checklist items and defects introduced by the diff, including deletions; related unchanged code supplies context.
+No checklist → halt. Findings cite a checklist item, a canon `path:line`, or a step-03 probe, for defects introduced by the diff, including deletions; related unchanged code supplies context.
 
 ## Activation
 

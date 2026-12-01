@@ -6,6 +6,7 @@ tddSkill: '~/.claude/skills/test-driven-development/SKILL.md'
 tddAntiPatterns: '~/.claude/skills/test-driven-development/testing-anti-patterns.md'
 subagentDrivenDevelopment: '~/.claude/skills/subagent-driven-development/SKILL.md'
 verificationBeforeCompletion: '~/.claude/skills/verification-before-completion/SKILL.md'
+canonMatch: '~/.claude/skills/test-driven-development/canon-match.md'
 ---
 
 # Step 3 — ATDD-TDD Loop
@@ -15,7 +16,11 @@ verificationBeforeCompletion: '~/.claude/skills/verification-before-completion/S
 Step-02's acceptance checks pass: BDD scenarios or named UI-track tests, with supporting units built through RED-GREEN-REFACTOR. Tasks/Subtasks reflect the implementation.
 
 When writing or changing service/domain functions, read `~/.claude/skills/test-driven-development/code-structure-notes.md` once here.
-Before implementation, fill any missing Placement / Policy / Meaning answers in the story from current code.
+Before implementation, fill any missing Placement / Policy / Meaning / Canon answers in the story from current code.
+
+## Copy the canon first
+
+Read `{canonMatch}` once. Before writing each unit, find the canon code that does the same job and copy its shape — lock order, re-read after lock, layer inputs/outputs, column type and length, method names. Write the code from that shape, not from scratch. Record every unit in the Canon Map in the Dev Agent Record as you go; a deviation without a reason is unfinished work, not a style choice. For data produced by another module, write one test per source shape the producer allows.
 
 ## Loop Structure — scenario track
 
@@ -53,8 +58,9 @@ When all ACs in the group are green, write technical decisions and notable surpr
 - **TDD skill governs the inner loop.** If its directives conflict with this file, follow the skill. RED must be observed before production code — non-negotiable.
 - **Mocks are a last resort.** Before introducing a mock, read `{tddAntiPatterns}`. Mocking the system under test is forbidden.
 - **Stay in scope.** Implement only what the current scenario (or AC) needs. Out-of-scope behavior surfaces as its own scenario or AC in step-02 (loop back if needed), not as a silent extra here.
+- **Design drift.** If implementation needs a different number of tables, a changed public contract, or a touchpoint in another layer than the story's Mini Architecture says, stop. Update the story's Mini Architecture and Canon answers first, tell the user in one line, then continue from the new design — do not patch the old one.
 - **3 consecutive failures on the same unit** → stop, surface the obstacle to the user, do not thrash.
-- **Parallel groups** — when developing independent scenarios (or ACs) via subagents, give each subagent: the scenario text, or the AC plus the test step-02 named for it, the `{project_context}` path, the TDD skill path with explicit instruction to load and follow it, and a hard scope ("do not modify code outside this one's surface"). Collect results, resolve any file conflicts, then run the full BDD suite — or, on the UI track, the project's own test suite — to verify integration.
+- **Parallel groups** — when developing independent scenarios (or ACs) via subagents, give each subagent: the scenario text, the `{canonMatch}` path with the canon paths for its surface, or the AC plus the test step-02 named for it, the `{project_context}` path, the TDD skill path with explicit instruction to load and follow it, and a hard scope ("do not modify code outside this one's surface"). Collect results, resolve any file conflicts, then run the full BDD suite — or, on the UI track, the project's own test suite — to verify integration.
 - **Optional rigor — context-isolated inner TDD.** For non-trivial implementations where the risk of "gaming the test" is real, load `{subagentDrivenDevelopment}` and follow it: dispatch separate sub-agents for the test-writer phase and the implementer phase, where the implementer never reads the test source code. The coordinator orchestrates, runs commands, and feeds only failure messages (never test source) back to the implementer. This is overkill for tiny tweaks but valuable for complex units where you want structural protection against test-fitting.
 - **Verification.** Load `{verificationBeforeCompletion}` once. Cite observed command output for the relevant RED/GREEN/REFACTOR state; its same-session reuse rule governs later checks.
 

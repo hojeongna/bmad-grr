@@ -34,6 +34,10 @@ Some ACs have no test by design — non-executable ACs on the scenario track, an
 
 An AC that step-02 left with neither a test nor an inspection note is a step-02 escape, not something to wave through here.
 
+### Canon Map check
+
+Every new or changed function, repository, entity column and shared file has a Canon Map row with a canon `path:line` or `없음`, and every deviation has a reason. Re-open the canon file for each row and confirm the copied shape really matches — lock order, re-read, imports, column length. A row that does not match is a step-03 escape.
+
 ### Task ledger reconciliation
 
 Re-read the story's Tasks/Subtasks. Every checked item must correspond to working code. Every unchecked item must be either irrelevant (and explicitly noted as such) or done. The File List must reflect every file touched.
