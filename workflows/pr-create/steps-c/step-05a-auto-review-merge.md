@@ -77,6 +77,8 @@ Auto mode acts without asking. That is permission to use judgment, not permissio
 
 Nothing is settled silently. Every remark lands in the state file under one of the three with its author and a one-line reason.
 
+An applied remark that neither the review checklist nor the canon would have caught is a lesson. Write the one line that would have caught it — a checklist item with its chapter, or a bad → good pair for the canon example doc — into the state file next to the remark. The report hands these lines to the user; they do not go into this PR.
+
 Then run the tests exactly as step-04 detects and runs them. Failures are fixed and re-run; three consecutive failures on the same fix stop the auto loop for this PR rather than thrashing at it.
 
 ### Commit and push
@@ -112,7 +114,7 @@ After every round, update the state file: round number, reviewers seen, remarks 
 
 ### Report
 
-When the loop ends — merged or stopped — tell the user in `{communication_language}`, per PR: rounds used, what was applied, what was declined and why, what was escalated, and the final state. Say plainly when a round drew no reviews: "round 1 — no reviews arrived within the wait" is the most important line that report can carry, and a tally of empty counts buries it. Auto mode ran unattended; the report is the only place the user sees what it decided on their behalf, so it names decisions, not just counts.
+When the loop ends — merged or stopped — tell the user in `{communication_language}`, per PR: rounds used, what was applied, what was declined and why, what was escalated, the lesson lines to add, and the final state. Say plainly when a round drew no reviews: "round 1 — no reviews arrived within the wait" is the most important line that report can carry, and a tally of empty counts buries it. Auto mode ran unattended; the report is the only place the user sees what it decided on their behalf, so it names decisions, not just counts.
 
 ## Next
 
