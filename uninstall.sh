@@ -98,6 +98,9 @@ rm -f "$CLAUDE_DIR/commands/bmad-grr-create-story.md"
 echo "  - All current bmad-grr-* commands removed"
 echo "  - Deprecated bmad-grr-* commands removed (cleanup)"
 
+rm -rf "$CLAUDE_DIR/bmad-grr"
+echo "  - Update-check state (~/.claude/bmad-grr) removed"
+
 echo ""
 echo "=== Uninstall Complete ==="
 echo ""

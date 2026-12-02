@@ -218,6 +218,8 @@ bash install.sh /path/to/project      # global + re-apply customizations to that
 
 Re-running is safe — clean reinstall guarantees the result matches the repo state exactly.
 
+Every `/bmad-grr-*` workflow command checks for updates once per conversation: `~/.claude/bmad-grr/check-update.sh` fetches `origin/main` in the clone you installed from and compares it with the installed commit. If newer commits exist, it updates automatically — fast-forwards `main`, re-runs `install.sh`, and tells you which commits came in — before the workflow starts. A clone on another branch or with uncommitted changes is never touched — you get a message to update it by hand. Offline or non-git installs skip the check silently.
+
 ### Uninstall
 
 ```bash
