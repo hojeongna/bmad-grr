@@ -146,6 +146,17 @@ for c in "${COMMANDS[@]}"; do
   echo "  - /$c"
 done
 
+# --- Update check state ------------------------------------------------------
+# Every /bmad-grr-* command runs ~/.claude/bmad-grr/check-update.sh first, which
+# compares the commit recorded here against origin/main of this clone.
+
+mkdir -p "$CLAUDE_DIR/bmad-grr"
+cp "$SCRIPT_DIR/check-update.sh" "$CLAUDE_DIR/bmad-grr/"
+echo "$SCRIPT_DIR" > "$CLAUDE_DIR/bmad-grr/source"
+git -C "$SCRIPT_DIR" rev-parse HEAD > "$CLAUDE_DIR/bmad-grr/installed-commit" 2>/dev/null \
+  || rm -f "$CLAUDE_DIR/bmad-grr/installed-commit"
+echo "  - update check: ~/.claude/bmad-grr/check-update.sh (source: $SCRIPT_DIR)"
+
 # --- [4/6] Hooks (clean reinstall) ------------------------------------------
 
 echo "[4/6] Installing hooks (clean reinstall of ~/.claude/hooks/grr/)..."
