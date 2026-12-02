@@ -28,6 +28,12 @@ Which set applies depends on `change_type` in the story file's frontmatter. Read
 - [ ] Implementation is minimal — no unrequested features
 - [ ] Real code tested; mocks limited to genuine boundaries
 
+## Canon
+
+- [ ] Canon Map covers every new or changed unit (canon `path:line` or `없음`)
+- [ ] Every deviation from canon has a written reason
+- [ ] Data from another module is tested for each shape its producer allows
+
 ## Test integrity
 
 - [ ] Unit tests added/updated where applicable

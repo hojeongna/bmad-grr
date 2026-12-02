@@ -17,11 +17,11 @@ Each repo has either a single-PR plan (small change) or a responsibility-based m
 For each repo, look at the change-volume row from step-01:
 
 - **<1000 lines total** → single PR. Tell the user briefly: "{repo}: {N} lines — single PR is fine."
-- **≥1000 lines total** → recommend a split and ask `[A]` AI-proposed split or `[M]` manual split. Auto mode takes `[A]` without asking.
+- **≥1000 lines total, or new tables plus service/API changes in one repo** → recommend a split and ask `[A]` AI-proposed split or `[M]` manual split. Auto mode takes `[A]` without asking.
 
 ### AI-proposed split
 
-Run `git diff {base}..HEAD --name-only` in the repo. Group changed files by responsibility (feature area / module / type of change / logical dependency). Propose:
+Run `git diff {base}..HEAD --name-only` in the repo. Group changed files by responsibility (feature area / module / type of change / logical dependency). For a backend with new tables, split by layer: schema + entity + repository first, then component/service, then API — each PR small enough to review against the canon in one sitting. Propose:
 
 ```
 PR # | Role/Responsibility | Files | Est. Lines

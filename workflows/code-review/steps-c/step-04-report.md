@@ -11,7 +11,7 @@ receivingCodeReviewSkill: '~/.claude/skills/receiving-code-review/SKILL.md'
 
 ## Outcome
 
-The user sees a clear, file-grouped report with priority and scope assigned to every finding, then chooses the fix scope (or skips fixes). In auto mode the report is still presented — the user watches the loop, they just aren't asked anything. Findings always cite a specific checklist item — no subjective entries.
+The user sees a clear, file-grouped report with priority and scope assigned to every finding, then chooses the fix scope (or skips fixes). In auto mode the report is still presented — the user watches the loop, they just aren't asked anything. Findings always cite a checklist item, a canon `path:line`, or a step-03 probe — no subjective entries.
 
 ## Approach
 
@@ -41,7 +41,7 @@ Violations: {N} (🔴 High {h}, 🟡 Medium {m}, 🟢 Low {l})
 Scope: 🔧 Small {s}, 🏗️ Large {l}
 
 📄 path/to/file.ts — FAIL
-  🔴 [Category] Item: description (line {line}) [SMALL/LARGE]
+  🔴 [Category | Canon path:line | Probe] Item: description (line {line}) [SMALL/LARGE]
   ...
 
 📄 path/to/other.ts — PASS

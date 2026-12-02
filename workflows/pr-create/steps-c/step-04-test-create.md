@@ -52,7 +52,7 @@ Once tests pass, ask:
 
 Auto mode takes `[A]` without asking. The PR URL matters more there than in interactive mode — step-05a needs the number to poll reviews — so capture it from the `gh` output rather than reconstructing it.
 
-Use the PR role/branch for title and body. Include what changed and why; for screen/behavior review fixes, include checked behavior, result and unverified scope, one line each, from final-diff verification.
+Use the PR role/branch for title and body. Include what changed and why, and answer reviewer questions before they are asked, one line each: why each new table is separate from similar existing ones, which callers each shared-file change reaches and what they now see, each canon deviation from the story's Canon Map with its reason, and which source-data shapes were tested; take these reasons from the story (Mini Architecture, Canon Map, decision notes) — outside reviewers read the PR, not the story, so a reason that lives only in the story still draws the question; for screen/behavior review fixes, include checked behavior, result and unverified scope, one line each, from final-diff verification.
 
 ### Optional — request post-create code review
 

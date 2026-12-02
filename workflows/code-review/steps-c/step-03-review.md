@@ -2,6 +2,7 @@
 name: step-03-review
 description: 'Independent checklist review grouped by responsibility and contract; confirm candidate findings against evidence'
 nextStepFile: '~/.claude/workflows/code-review/steps-c/step-04-report.md'
+canon_match: '~/.claude/skills/test-driven-development/canon-match.md'
 ---
 
 # Step 3 — Independent Review
@@ -16,7 +17,19 @@ Every changed responsibility is independently reviewed against the full checklis
 
 Keep a contract's producers/consumers with one reviewer. Small starts with one for the whole diff; full uses at most three per round, sharing groups as needed. Permissions, payments, concurrency, external APIs or comparable risk may justify four or five; otherwise stay within three. File counts only balance load.
 
-Use fresh reviewers who did not implement the change, without the writing conversation. Give each the full checklist, assigned paths/diffs including deletions, and related source. Read callers/consumers together; report only defects introduced by the diff. Return checklist item, location, evidence, impact and fix, or PASS.
+Use fresh reviewers who did not implement the change, without the writing conversation. Give each the full checklist, `{canon_match}`, the canon source paths, the story's Canon Map if any, assigned paths/diffs including deletions, and related source. Read callers/consumers together; report only defects introduced by the diff. Return checklist item, location, evidence, impact and fix, or PASS.
+
+### Compare against the canon
+
+Each reviewer, for every changed function, repository, entity column and shared file in its group: name the job it does, find the canon code doing the same job on its own (the Canon Map is a claim — re-search, do not trust it), open both, and compare the shape. A difference with no written reason in the story or PR body is a finding that cites the canon `path:line`. A `없음` row gets the probes below with extra care.
+
+### Probes (run even when the checklist is silent)
+
+- **Concurrency** — every read-then-write, create-if-missing and unique-key insert: what is locked first, and is the re-read after the lock (or after a unique conflict) a locking read? Compare with the canon's lock order.
+- **Layer boundaries** — grep each changed layer's imports against what the canon file of the same layer imports.
+- **Copied values** — for every column that stores a value taken from another table, compare type and length with the source column and the deploy DDL.
+- **Source shapes** — for data produced by another module, list the shapes its producer allows (request schema, validators, legacy converters) and run the changed code on each, or on a real read-only sample. A run that breaks is a reproduction.
+- **Open questions** — every new table, shared-file change and canon deviation needs its reason in the story or PR body. Missing reason → LOW finding, so the reason is written before an outside reviewer asks.
 
 ### Confirm candidates
 
