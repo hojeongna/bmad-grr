@@ -39,6 +39,7 @@ Code Review Report
 Total files: {n}
 Violations: {N} (🔴 High {h}, 🟡 Medium {m}, 🟢 Low {l})
 Scope: 🔧 Small {s}, 🏗️ Large {l}
+Canon: {sources} — Canon Map script {ok | failed | no map}, {u} units compared, {x} without canon
 
 📄 path/to/file.ts — FAIL
   🔴 [Category | Canon path:line | Probe] Item: description (line {line}) [SMALL/LARGE]

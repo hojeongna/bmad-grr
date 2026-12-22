@@ -33,7 +33,7 @@ Iterate `sprint-status.yaml` entries in order. Take the first `ready-for-dev` or
 
 One shared budget of 3 attempts per story — not per verification stage. Add a row to the Story Ladder table for the story before attempt 1, and update it after every attempt.
 
-1. **Attempt 1** — Load and follow `{devStoryCmd}` in full for the story, telling it the run is inside grr-loop (so it skips its merge/PR finishing options — PRs belong to step-09), then wait for it to return control. Every re-invocation of `{devStoryCmd}` below carries the same note.
+1. **Attempt 1** — Load and follow `{devStoryCmd}` in full for the story, telling it the run is inside grr-loop (so it skips its merge/PR finishing options — PRs belong to step-09) and passing `checklist_path`, then wait for it to return control. Every re-invocation of `{devStoryCmd}` below carries the same note.
 2. If it did not reach `Status: review`: **Attempt 2** — load and follow `{bugHuntCmd}` in full, passing the observed failure as the bug description (root-cause investigation), then re-invoke `{devStoryCmd}` on the same story.
 3. If still unresolved: **Attempt 3** — load and follow `{refineStoryCmd}` in full to revise the story's AC/Tasks based on what attempts 1-2 learned, then re-invoke `{devStoryCmd}`.
 4. If still unresolved after attempt 3 — mark the story `escalated` in the Story Ladder table, append a detail block to Escalated Stories (what was tried, what the blocker looks like), and go pick the next story. Do not stop the loop for a single escalated story.

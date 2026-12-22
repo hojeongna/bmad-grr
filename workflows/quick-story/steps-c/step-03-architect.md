@@ -24,7 +24,7 @@ Bullet points only — no paragraphs. 2–5 bullets per field.
    - Placement: existing function or named small stages, and why?
    - Policy: existing rule? Name its owner and location.
    - Meaning: which empty values, order and failures must stay?
-   - Canon: read `{canonMatch}`. Per touchpoint, the canon code doing the same job (`path:line`) and the shape to copy, or `없음`. Name source-data shapes and the source column for copied values here too.
+   - Canon: read `{canonMatch}`. Per touchpoint, the canon code doing the same job (`path:line`, inside the canon list only) and the shape to copy, or `없음`. Name source-data shapes and the source column for copied values here too.
 4. **Constraints** — performance, security, compatibility, API contracts that bind the change.
 5. **Risks** — realistic things that could break.
 
