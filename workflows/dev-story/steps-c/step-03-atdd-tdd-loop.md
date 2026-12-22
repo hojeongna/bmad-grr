@@ -22,7 +22,7 @@ Before implementation, fill any missing Placement / Policy / Meaning / Canon ans
 
 Read `{canonMatch}` once. Before any code, settle the canon list as it describes and write it, with where it came from, above the Canon Map in the Dev Agent Record. If the story's Canon answers cite code outside that list, correct them first.
 
-Read the project's review checklist from first line to last, not by keyword search: the path supplied in arguments, else the project's `checklist-*.md`. None found → say so in one line and go on.
+Read the project's review checklist from first line to last, not by keyword search: find it as `{canonMatch}` describes. None readable → stop and tell the user, as described there.
 
 Before writing each unit, find the canon code that does the same job and copy its shape — lock order, re-read after lock, layer inputs/outputs, column type and length, method names. Write the code from that shape, not from scratch. Record every unit in the Canon Map in the Dev Agent Record as you go; a deviation without a reason is unfinished work, not a style choice. For data produced by another module, write one test per source shape the producer allows.
 
