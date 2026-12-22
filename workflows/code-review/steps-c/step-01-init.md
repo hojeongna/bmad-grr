@@ -20,7 +20,7 @@ Use the checklist, source and diff base supplied in arguments; ask only for miss
 
 ### Require a checklist (non-negotiable)
 
-Read the supplied checklist markdown path, or ask for it if absent. Parse and retain every category and item for step-03.
+Find the checklist as `{canon_match}` describes and read it in full. Parse and retain every category and item for step-03.
 
 In memory, replace three generic responsibility/DRY/value-edge items with:
 - 같은 정책이 두 곳에 복사되지 않았나
@@ -29,7 +29,7 @@ In memory, replace three generic responsibility/DRY/value-edge items with:
 
 Replace only matching items; do not append or write a checklist. Preserve concrete contracts, security and authorization rules.
 
-No checklist → halt; suggest `review-checklist`.
+No checklist → halt and say where you looked; if the project has none yet, suggest `review-checklist`.
 
 ### Load the canon
 
