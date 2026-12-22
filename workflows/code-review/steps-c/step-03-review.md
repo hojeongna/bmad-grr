@@ -17,11 +17,13 @@ Every changed responsibility is independently reviewed against the full checklis
 
 Keep a contract's producers/consumers with one reviewer. Small starts with one for the whole diff; full uses at most three per round, sharing groups as needed. Permissions, payments, concurrency, external APIs or comparable risk may justify four or five; otherwise stay within three. File counts only balance load.
 
-Use fresh reviewers who did not implement the change, without the writing conversation. Give each the full checklist, `{canon_match}`, the canon source paths, the story's Canon Map if any, assigned paths/diffs including deletions, and related source. Read callers/consumers together; report only defects introduced by the diff. Return checklist item, location, evidence, impact and fix, or PASS.
+Use fresh reviewers who did not implement the change, without the writing conversation. Give each the full checklist, `{canon_match}`, the canon source paths, the story's Canon Map and script output if any, assigned paths/diffs including deletions, and related source. Read callers/consumers together; report only defects introduced by the diff. Return checklist item, location, evidence, impact and fix, or PASS.
 
-### Compare against the canon
+### Check the canon choice first
 
-Each reviewer, for every changed function, repository, entity column and shared file in its group: name the job it does, find the canon code doing the same job on its own (the Canon Map is a claim — re-search, do not trust it), open both, and compare the shape. A difference with no written reason in the story or PR body is a finding that cites the canon `path:line`. A `없음` row gets the probes below with extra care.
+Every path the Canon Map script reports outside the canon sources is a HIGH finding: the code was copied from the wrong place. A canon list in the story that differs from the sources found in step-01 is HIGH too. Reviewers compare those units with the right canon below, so the report says what differs, not only that the path is wrong. A story with no Canon Map gets one MEDIUM finding for that. This check counts as a probe: cite the script line or the two lists.
+
+Each reviewer, for every changed function, repository, entity column and shared file in its group: name the job it does, find the canon code doing the same job inside the canon sources on its own (the Canon Map is a claim — re-search, do not trust it), open both, and compare the shape. A difference with no written reason in the story or PR body is a finding that cites the canon `path:line`. For a `없음` row, search the canon sources again by layer and job; a match found there is a finding. If there is none, give it the probes below with extra care. Return the canon `path:line` compared for each unit, PASS included.
 
 ### Probes (run even when the checklist is silent)
 

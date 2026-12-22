@@ -33,7 +33,7 @@ No checklist → halt; suggest `review-checklist`.
 
 ### Load the canon
 
-Find the canon sources as `{canon_match}` describes (config `canon_sources`, then project docs, then ask once and persist). Keep the paths for step-03. If the story has a Canon Map, load it too — as a claim to check, not as evidence.
+Find the canon sources as `{canon_match}` describes — from the project's own instructions and config, not from the story. Keep the paths for step-03. If the story has a Canon Map, load it too — as a claim to check, not as evidence — and run the script in `{canon_match}` on it with the sources you found. Keep the output for step-03.
 
 ### Select review source
 

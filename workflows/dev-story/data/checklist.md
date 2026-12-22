@@ -30,6 +30,7 @@ Which set applies depends on `change_type` in the story file's frontmatter. Read
 
 ## Canon
 
+- [ ] Canon list and its origin are written above the Canon Map, and the Canon Map script reports `ok` for that list
 - [ ] Canon Map covers every new or changed unit (canon `path:line` or `없음`)
 - [ ] Every deviation from canon has a written reason
 - [ ] Data from another module is tested for each shape its producer allows

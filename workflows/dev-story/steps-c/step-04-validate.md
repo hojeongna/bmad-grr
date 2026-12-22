@@ -36,6 +36,8 @@ An AC that step-02 left with neither a test nor an inspection note is a step-02 
 
 ### Canon Map check
 
+Run the Canon Map script from `~/.claude/skills/test-driven-development/canon-match.md` with the canon list as sources and cite its output. `failed` is a step-03 escape: pick the canon again and rework the code, not just the path.
+
 Every new or changed function, repository, entity column and shared file has a Canon Map row with a canon `path:line` or `없음`, and every deviation has a reason. Re-open the canon file for each row and confirm the copied shape really matches — lock order, re-read, imports, column length. A row that does not match is a step-03 escape.
 
 ### Task ledger reconciliation

@@ -33,6 +33,7 @@ Use this session's actual outputs under `{verificationBeforeCompletion}`; run mi
 - Unit/integration test command + last N lines of output
 - Typecheck command + output (`tsc --noEmit` or equivalent)
 - Lint command + output
+- Canon Map script command + output
 - File list (added / modified / removed paths from the story's Dev Notes)
 - Story file absolute path
 - DoD checklist absolute path (`{checklistFile}`)
@@ -57,6 +58,7 @@ Inputs:
     tests: { command: "<cmd>", exit_code: <n>, output_tail: "<last N lines>" }
     typecheck: { command: "<cmd>", exit_code: <n>, output: "<output>" }
     lint: { command: "<cmd>", exit_code: <n>, output: "<output>" }
+    canon_map: { command: "<cmd>", exit_code: <n>, output: "<output>" }
     file_list: ["<path1>", "<path2>", ...]
 
 Constraints:

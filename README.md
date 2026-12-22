@@ -28,7 +28,7 @@ Story implementation with an **acceptance outer loop** + a **TDD inner loop**.
 - **Optional context-isolated TDD** — load `subagent-driven-development` for non-trivial implementations: a test-writer sub-agent writes the tests; an implementer sub-agent writes the production code without ever reading the test source. Prevents test-fitting.
 - **Verification gates** — every "tests pass" / "scenario green" claim runs the actual command via `verification-before-completion`.
 - **Branch hygiene** — on completion, applies `finishing-a-development-branch` to clean up debug logs, temp files, dead helpers before review.
-- **Canon first** — before each unit, finds the project's canon code doing the same job (`canon_sources` in config) and copies its shape; every unit lands in a Canon Map with the canon `path:line` or a reason for deviating (`test-driven-development/canon-match.md`).
+- **Canon first** — before each unit, finds the project's canon code doing the same job, only inside the canon list (project instructions, then `canon_sources` in config), and copies its shape; every unit lands in a Canon Map with the canon `path:line` or a reason for deviating (`test-driven-development/canon-match.md`). `check-canon-map.py` fails the story when a canon path is outside the list, and the project's review checklist is read in full before coding.
 - **Resume in step-01** — in-progress story detection routes back to the right stage automatically.
 - **Dry-run fallback** — on the scenario track, if no BDD runner is available, scenarios are still authored; verification falls back to reasoning + unit tests. Distinct from the UI track, where there are no scenarios to author in the first place.
 
@@ -37,7 +37,7 @@ Story implementation with an **acceptance outer loop** + a **TDD inner loop**.
 Checklist-based independent review.
 
 - **Checklist supremacy** — must provide a checklist `.md` file; halts otherwise.
-- **Canon comparison + probes** — reviewers re-find the canon code for each changed unit and compare shapes, then run concurrency, layer-import, copied-column, source-shape and open-question probes that fire even when the checklist is silent.
+- **Canon comparison + probes** — the review first checks that the story's canon was picked from the canon list (outside it → HIGH), then reviewers re-find the canon code for each changed unit and compare shapes, then run concurrency, layer-import, copied-column, source-shape and open-question probes that fire even when the checklist is silent.
 - **Contract groups:** small starts at one; full ≤3 per round, 4–5 only for high risk (permissions/payments/concurrency/external APIs). No confirmation agents.
 - **3 review sources** — story, git diff, manual file list.
 - **Priority × Scope** — every finding gets HIGH/MEDIUM/LOW × SMALL/LARGE.
